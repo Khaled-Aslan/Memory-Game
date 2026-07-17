@@ -1,0 +1,112 @@
+/* تأثير الفليب 3D للمنظور */
+.card-container {
+  perspective: 1000px;
+  width: 90px;
+  height: 90px;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+}
+
+/* حالة قلب الكارت */
+.card-container.is-flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* الوجهين */
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  font-weight: bold;
+  user-select: none;
+}
+
+/* الوجه الخلفي (الرموز المفتوحة) */
+.card-front {
+  background-color: #e2f0fd;
+  color: #000;
+  font-size: 32px;
+  transform: rotateY(180deg);
+  border: 1px solid #e0e0e0;
+}
+
+/* الوجه الأمامي (الكارت المقفول) */
+.card-back {
+  background-color: #4a69bd;
+  color: #fff;
+  font-size: 11px;
+  padding: 5px;
+  border: 1px solid #3c5496;
+  direction: rtl;
+}
+
+/* أنميشن التطابق الصحيح */
+@keyframes matchPop {
+  0% {
+    transform: rotateY(180deg) scale(1);
+  }
+  50% {
+    transform: rotateY(180deg) scale(1.15);
+    box-shadow: 0 0 20px rgba(40, 167, 69, 0.8);
+    z-index: 10;
+  }
+  100% {
+    transform: rotateY(180deg) scale(1);
+  }
+}
+
+.card-matched .card-inner {
+  animation: matchPop 0.5s ease-in-out forwards;
+}
+.card-matched .card-front {
+  background-color: #d4edda !important;
+  border: 2px solid #28a745 !important;
+}
+
+/* أنميشن الاختيار الخاطئ */
+@keyframes shakeWrong {
+  0%,
+  100% {
+    transform: rotateY(180deg) translateX(0);
+  }
+  20%,
+  60% {
+    transform: rotateY(180deg) translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: rotateY(180deg) translateX(6px);
+  }
+}
+
+.card-wrong .card-inner {
+  animation: shakeWrong 0.4s ease-in-out;
+}
+.card-wrong .card-front {
+  background-color: #f8d7da !important;
+  border: 2px solid #dc3545 !important;
+}
+
+/* تأثير قفل اللعبة والضباب */
+.paused-grid {
+  filter: blur(5px);
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
